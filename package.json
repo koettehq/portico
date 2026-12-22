@@ -1,0 +1,47 @@
+{
+  "name": "porticojs",
+  "version": "0.1.0",
+  "description": "Fly into an element of your page and come out on the next one. No dependencies, works between plain HTML pages.",
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://koette.com/portico",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/koettehq/portico.git"
+  },
+  "keywords": [
+    "page-transition",
+    "webgl",
+    "portal",
+    "animation",
+    "shader",
+    "view-transitions",
+    "zoom"
+  ],
+  "files": [
+    "dist"
+  ],
+  "main": "./dist/portico.mjs",
+  "module": "./dist/portico.mjs",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/portico.mjs"
+    },
+    "./auto": "./dist/portico.js"
+  },
+  "sideEffects": [
+    "./dist/portico.js"
+  ],
+  "scripts": {
+    "dev": "npm run demo && node demo/serve.mjs",
+    "build": "tsc -p tsconfig.build.json && esbuild src/index.ts --bundle --minify --format=esm --target=es2020 --outfile=dist/portico.mjs && esbuild src/auto.ts --bundle --minify --format=iife --global-name=Portico --target=es2020 --outfile=dist/portico.js",
+    "test": "tsc --noEmit && node --test tests/*.test.mjs",
+    "demo": "npm run build && node demo/rooms.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "typescript": "~5.9.3"
+  }
+}

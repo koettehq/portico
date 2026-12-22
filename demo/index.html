@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portico: walk through the page</title>
+  <meta name="description" content="Portico turns any element of a web page into a door. Click it, fly through another world and come out on the next page. Free, open source, 8 KB.">
+  <meta name="theme-color" content="#f3f7fa">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M5 30V15a11 11 0 0 1 22 0v15z' fill='%2315243b'/%3E%3Cpath d='M10 30V15a6 6 0 0 1 12 0v15z' fill='%235d8fe8'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script src="portico.js"></script>
+</head>
+<body>
+  <div class="bar"><strong>Portico</strong><nav><a href="#use">Use it</a><a href="https://github.com/koettehq/portico" target="_top">GitHub</a></nav></div>
+  <main>
+    <div class="wall">
+      <header>
+        <h1 aria-label="Walk through the page.">Walk <span class="word">thr<span class="o"><a href="stars.html" data-portico="stars" aria-label="Go through the letter o"></a></span>ugh</span> the page.</h1>
+        <p>Portico turns any element into a door. The page flies into it, and the next one opens on the other side. Pick a door.</p>
+      </header>
+      <ul class="street">
+        <li class="arch"><div class="frame"><a href="clouds.html" data-portico="clouds" aria-label="Door to the clouds"></a></div></li>
+        <li class="small"><div class="frame"><a href="stars.html" data-portico="stars" aria-label="Door to the stars"></a></div></li>
+        <li class="slab"><div class="frame"><a href="hall.html" data-portico="hall" aria-label="Door to the hall"></a></div></li>
+        <li class="round"><div class="frame"><a href="water.html" data-portico="water" aria-label="Porthole to the water"></a></div></li>
+        <li class="low"><div class="frame"><a href="ember.html" data-portico="ember" aria-label="Door to the fire"></a></div></li>
+      </ul>
+    </div>
+    <div class="use" id="use"><div>
+      <section>
+        <h2>One script, one attribute.</h2>
+        <div>
+          <pre><code>&lt;script src="https://cdn.jsdelivr.net/gh/koettehq/portico@0.1/dist/portico.js"&gt;&lt;/script&gt;
+
+&lt;a href="/about" <b>data-portico="stars"</b>&gt;About us&lt;/a&gt;</code></pre>
+          <p>Put the script in the head of both pages. The link shows its world, live, and following it flies through. It works between ordinary pages, with no framework.</p>
+        </div>
+      </section>
+      <section>
+        <h2>Let any link use any door.</h2>
+        <div>
+          <pre><code>&lt;div id="poster" <b>data-portico="clouds"</b>&gt;&lt;/div&gt;
+
+&lt;a href="/work" <b>data-through="#poster"</b>&gt;See the work&lt;/a&gt;</code></pre>
+          <p>A door can be a picture, a card, a button or a letter. Rounded and circular ones work too.</p>
+        </div>
+      </section>
+      <section>
+        <h2>In an app.</h2>
+        <div>
+          <pre><code>import { travel } from "porticojs";
+
+await <b>travel</b>({
+  door: document.querySelector("#poster"),
+  world: "water",
+  to: () =&gt; router.push("/work"),
+});</code></pre>
+          <p>Give <code>to</code> a function and Portico keeps flying until your page is ready.</p>
+        </div>
+      </section>
+      <section>
+        <h2>Five worlds, or yours.</h2>
+        <div>
+          <pre><code>import { worlds } from "porticojs";
+
+worlds.dusk = `
+  vec3 <b>world</b>(vec2 q, float time, float travel, float warp) {
+    return mix(vec3(0.9, 0.4, 0.3), vec3(0.1, 0.1, 0.3), length(q));
+  }`;</code></pre>
+          <p>There are <code>stars</code>, <code>clouds</code>, <code>hall</code>, <code>water</code> and <code>ember</code>. A new one is a single GLSL function that returns a colour.</p>
+        </div>
+      </section>
+    </div></div>
+  </main>
+  <footer class="foot"><span>Free and open source, under the MIT licence.</span><span>Made by <a href="https://koette.com" target="_top">Koette</a></span></footer>
+</body>
+</html>
